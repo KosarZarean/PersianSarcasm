@@ -1,1 +1,30 @@
-
+{
+  "project_name": "PersianSarcasm",
+  "seed": 42,
+  "split_ratios": {
+    "train": 0.7,
+    "validation": 0.1,
+    "test": 0.2
+  },
+  "tokenizer": {
+    "max_length": 128
+  },
+  "training": {
+    "epochs": 4,
+    "train_batch_size": 16,
+    "eval_batch_size": 32,
+    "learning_rate": 2e-5,
+    "weight_decay": 0.01
+  },
+  "models": {
+    "parsbert": "HooshvareLab/bert-fa-base-uncased",
+    "xlmr": "FacebookAI/xlm-roberta-base"
+  },
+  "ablation_balanced": {
+    "total_samples": 1034,
+    "per_class": 517,
+    "train_size": 722,
+    "val_size": 104,
+    "test_size": 208
+  }
+}
