@@ -1,0 +1,5 @@
+﻿model,scenario,train_size_after,train_class0,train_class1,val_macro_f1,test_accuracy,test_precision,test_recall,test_macro_f1,test_f1_class0,test_f1_class1
+word_lr,baseline,1883,1538,345,0.5358,0.8011,1.0,0.1,0.5343,0.8868,0.1818
+char_lr,baseline,1883,1538,345,0.5522,0.7919,0.8889,0.0667,0.503,0.8819,0.124
+word_char_svm,baseline,1883,1538,345,0.6247,0.7606,0.381,0.1333,0.5284,0.8593,0.1975
+mnb,baseline,1883,1538,345,0.5013,0.7864,0.8333,0.0417,0.4793,0.8792,0.0794
