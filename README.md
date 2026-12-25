@@ -178,7 +178,3 @@ For questions or feedback, please open an issue in this repository.
 
 
 
-## File Hygiene & Pre-Submission Notes
-
-* **Clean `results/`:** Retain only canonical summary CSVs; archive or remove stale `.bak` backups before committing.
-* **On-demand exports:** Generate `JSONL` or `CoNLL` derivatives locally from `PersianSarcasm_V1_final.csv` only when needed, avoiding unverified or duplicate copies in Git.
