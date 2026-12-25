@@ -1,10 +1,49 @@
 {
   "project_name": "PersianSarcasm",
+  "version": "V1",
   "seed": 42,
-  "split_ratios": {
-    "train": 0.7,
-    "validation": 0.1,
-    "test": 0.2
+  "excluded_sources": [
+    "Synthetic_Persian_Sarcasm_1_500"
+  ],
+  "split": {
+    "method": "StratifiedGroupKFold",
+    "n_splits": 10,
+    "train_folds": [0, 1, 2, 3, 4, 5, 6],
+    "val_folds": [7],
+    "test_folds": [8, 9],
+    "ratios": {
+      "train": 0.7,
+      "validation": 0.1,
+      "test": 0.2
+    }
+  },
+  "classical": {
+    "word_ngram": [1, 2],
+    "char_ngram": [3, 5],
+    "min_df": 2,
+    "sublinear_tf": true,
+    "max_iter": 1000,
+    "models": [
+      "word_lr",
+      "char_lr",
+      "word_char_svm",
+      "mnb"
+    ],
+    "scenarios": [
+      "baseline",
+      "class_weight",
+      "oversampling",
+      "undersampling"
+    ],
+    "stylometric": true,
+    "calibration_cv": 3,
+    "threshold_tuning": {
+      "enabled": true,
+      "min": 0.15,
+      "max": 0.85,
+      "steps": 71
+    },
+    "leave_one_source_out_min_count": 20
   },
   "tokenizer": {
     "max_length": 128
@@ -14,17 +53,28 @@
     "train_batch_size": 16,
     "eval_batch_size": 32,
     "learning_rate": 2e-5,
-    "weight_decay": 0.01
+    "weight_decay": 0.01,
+    "scenarios": [
+      "baseline",
+      "class_weight"
+    ],
+    "losses": {
+      "focal_gamma": 2.0,
+      "label_smoothing": 0.1
+    }
   },
   "models": {
     "parsbert": "HooshvareLab/bert-fa-base-uncased",
-    "xlmr": "FacebookAI/xlm-roberta-base"
+    "xlmr": "FacebookAI/xlm-roberta-base",
+    "roberta_fa": "HooshvareLab/roberta-fa-zwnj-base"
+  },
+  "ensemble": {
+    "weights_transformer": [0.3, 0.5, 0.7]
   },
   "ablation_balanced": {
-    "total_samples": 1034,
     "per_class": 517,
-    "train_size": 722,
-    "val_size": 104,
-    "test_size": 208
+    "expected_total": 1034,
+    "secondary_per_class": 250,
+    "secondary_expected_total": 500
   }
 }
