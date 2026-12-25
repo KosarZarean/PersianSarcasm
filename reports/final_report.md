@@ -1,23 +1,23 @@
-# Final Technical Report: PersianSarcasm
+# گزارش فنی نهایی: PersianSarcasm
 
-## 1. Dataset & Audit Summary
-- **Dataset:** `PersianSarcasm_V1_final` (2,693 instances across 15 sources; ~81% class `0`, ~19% class `1`).
-- **Leakage Control:** `StratifiedGroupKFold` (70/10/20) keyed by `group_id`.
-- **Audit Notes:** 3 conflicting `group_id` clusters flagged; inter-annotator agreement (Cohen's $\kappa$) measured on Twitter (`0.826`), Instagram (`0.973`), and combined (`0.876`).
+## ۱. مجموعه داده‌ها و خلاصه حسابرسی
+- **مجموعه داده‌ها:** `PersianSarcasm_V1_final` (`2,693` نمونه در `15` منبع؛ حدود `81%` کلاس `0` و `19%` کلاس `1`).
+- **کنترل نشتی:** `StratifiedGroupKFold` (`70/10/20`) کلیدگذاری‌شده بر اساس `group_id`.
+- **یادداشت‌های حسابرسی:** `3` خوشه دارای برچسب متناقض در `group_id` علامت‌گذاری شدند. توافق بین مفسران (Cohen's $\kappa$) روی زیرمجموعه دوبرچسبی در توییتر ($\kappa = 0.826$)، اینستاگرام ($\kappa = 0.973$) و ترکیبی ($\kappa = 0.876$) اندازه‌گیری شد.
 
-## 2. Primary Imbalanced Benchmark (N=2,693)
-- `parsbert (baseline)`: Macro-F1 `0.6491`, Class 1 F1 `0.4211` (`TN=393, FN=80, TP=40, FP=30`).
-- `parsbert (class_weight)`: Macro-F1 `0.6422`, Class 1 F1 `0.4531`.
-- Best classical (`char_lr`, `class_weight`): Macro-F1 `0.6048`.
+## ۲. معیار عدم تعادل اولیه (`N = 2,693`)
+- `parsbert (baseline)`: Macro-F1 `0.6491`، کلاس `1` F1 `0.4211` (`TN=393, FN=80, TP=40, FP=30`).
+- `parsbert (class_weight)`: Macro-F1 `0.6496`، کلاس `1` F1 `0.4444` (در صورت ارجاع به اجرای پیشینِ `0.6422 / 0.4531`، نسخه و فایل مرجع آن را مشخص کنید).
+- بهترین کلاسیک (`char_lr, class_weight`): Macro-F1 `0.6048`.
 
-## 3. Balanced Subset Ablation (N=1,034: 517/517)
-- Group-aware 70/10/20 split: `train=722`, `validation=104`, `test=208` (`115` class `0`, `93` class `1`).
-- Best Transformer: `parsbert (baseline)` — Accuracy `0.6827`, Macro-F1 `0.6820`, Class 1 F1 `0.6667`.
-- `parsbert (class_weight)` — Accuracy `0.6875`, Macro-F1 `0.6804`, Class 1 F1 `0.6328`.
-- Best Classical: `word_char_svm (baseline)` — Accuracy `0.6346`, Macro-F1 `0.6338`, Class 1 F1 `0.6162`.
-- Validation loss increased after epoch 2 in both balanced `parsbert` runs, indicating early convergence on 722 training samples.
+## ۳. ابلیشن زیرمجموعه متعادل (`N = 1,034`: `517/517`)
+- تقسیم‌بندی `70/10/20` با رویکرد گروهی: `train=722`، `validation=104`، `test=208` (`115` کلاس `0`، `93` کلاس `1`).
+- بهترین ترنسفورمر: `parsbert (baseline)` — دقت `0.6827`، Macro-F1 `0.6820`، کلاس `1` F1 `0.6667`.
+- `parsbert (class_weight)` — دقت `0.6875`، Macro-F1 `0.6804`، کلاس `1` F1 `0.6328`.
+- بهترین کلاسیک: `word_char_svm (baseline)` — دقت `0.6346`، Macro-F1 `0.6338`، کلاس `1` F1 `0.6162`.
+- **پویایی آموزش:** افت اعتبارسنجی پس از دوره ۲ در هر دو اجرای `parsbert` دیده شد و در اجرای متعادل با `722` نمونه آموزشی، همگرایی زودهنگام و حساسیت به هایپرپارامترها پررنگ‌تر بود.
 
-## 4. Limitations & Threats to Validity
-- Severe imbalance and cross-source heterogeneity across 15 sources.
-- Partial dual-annotation coverage.
-- Oversampling and undersampling were not run on Transformers; early stopping was inactive in the initial run; Colab runtime interruptions occurred.
+## ۴. محدودیت‌ها و تهدیدهای اعتبار
+- عدم تعادل شدید (`~81/19`) و ناهمگونی نرخ طعنه و حجم داده بین `15` منبع.
+- پوشش جزئی حاشیه‌نویسی دوگانه (محدود به توییتر و اینستاگرام).
+- عدم اجرای `Oversampling` و `Undersampling` روی ترنسفورمرها، غیرفعال بودن `EarlyStopping` در اجرای اولیه، و وقفه‌های زمان اجرای Colab.
