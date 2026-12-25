@@ -30,6 +30,8 @@ analysis, and manuscript/advisor deliverables.
 - [Reproducibility & Quick Start](#reproducibility--quick-start)
 - [Limitations, Ethics & Consistency Notes](#limitations-ethics--consistency-notes)
 - [Citation & Contributors](#citation--contributors)
+- [Course Project](#course-project)
+- [Contact](#contact)
 
 ---
 
@@ -197,9 +199,20 @@ pip install -r requirements.txt
 
 - **Lead Author:** Kosar Zareian (dataset audit, split protocol, modeling, error
   analysis, reporting)
-- **Annotation Support:** Amirmohammad Zareian (agreement and audit support).
-Course project.
+- **Annotation Support:** Amirmohammad Zareian (agreement and audit support)
 
-Contact
+---
+
+## Course Project
+
+This repository was developed as a course project on Persian sarcasm detection.
+It includes the audited dataset protocol, leakage-safe splitting, classical and
+Transformer benchmarks, and the accompanying report and manuscript artifacts.
+
+---
+
+## Contact
+
 For questions or feedback, please open an issue in this repository.
 
+---
