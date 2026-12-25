@@ -1,44 +1,61 @@
 # PersianSarcasm
-# PersianSarcasm
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-Transformers-ee4c2c.svg)](https://pytorch.org/)
-[![Leakage-Safe Split](https://img.shields.io/badge/Split-StratifiedGroupKFold-success.svg)](https://scikit-learn.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![Language](https://img.shields.io/badge/Language-Persian%20(fa)-blue.svg)](#dataset-overview)
+[![Split Protocol](https://img.shields.io/badge/Split-StratifiedGroupKFold-success.svg)](#methodology--leakage-prevention)
 
-A reproducible research repository for **Persian sarcasm detection** (`PersianSarcasm`), benchmarking classical TF-IDF models and Transformer architectures under both natural class imbalance and a leakage-free balanced ablation, paired with error and source-level diagnostics.
+A reproducible research repository for **Persian sarcasm detection** (`1` = sarcastic, `0` = non-sarcastic/literal), benchmarking classical TF-IDF baselines, class-imbalance strategies, and pretrained Transformer architectures across both the natural imbalanced corpus (`N=2,693`) and a leakage-free balanced ablation (`N=1,034`), paired with source-level diagnostics, error analysis, and manuscript/advisor deliverables.
+
+> **Scope & Versioning Note:** Only the `v1` annotation protocol and completed audit/benchmark artifacts are claimed in this release. Planned `v2` guideline revisions (e.g., rules for generic quotes, metaphorical ambiguity, topic-specific lists, product introductions, or closed-question updates) are intentionally excluded until new data is annotated.
+
+---
+
+## Table of Contents
+
+- [Highlights & Key Contributions](#highlights--key-contributions)
+- [Dataset Overview](#dataset-overview)
+- [Repository Structure](#repository-structure)
+- [Methodology & Leakage Prevention](#methodology--leakage-prevention)
+- [Experimental Results](#experimental-results)
+- [Reproducibility & Quick Start](#reproducibility--quick-start)
+- [Limitations, Ethics & Consistency Notes](#limitations-ethics--consistency-notes)
+- [Citation & Contributors](#citation--contributors)
+
+---
 
 ## Highlights & Key Contributions
 
-- **Multi-source Persian dataset (`PersianSarcasm_V1_final`):** 2,693 instances across 15 heterogeneous sources with an approximate 81/19 class imbalance (2,176 class `0`, 517 class `1`), audited for exact duplicates and conflicting group labels.
-- **Leakage-safe group splitting:** `StratifiedGroupKFold` (70/10/20) anchored on `group_id` so related posts do not leak across train, validation, and test splits.
-- **Classical vs. Transformer benchmarking:** Word/character TF-IDF baselines (Logistic Regression, Linear SVM, Multinomial Naive Bayes) compared against `ParsBERT` (`HooshvareLab/bert-fa-base-uncased`) and `XLM-R` under baseline and class-weighted objectives.
-- **Controlled balanced ablation (`N=1,034`):** A 517/517 subset split with the same group-aware 70/10/20 protocol (`train=722`, `val=104`, `test=208`: 115 class `0`, 93 class `1`) to separate class-imbalance effects from model capacity.
-- **Diagnostic artifacts:** Source-wise and cross-source evaluations, confusion-matrix error analysis, full technical report (`reports/final_report.md`), and manuscript draft (`paper/draft.md`).
+- **Audited multi-source Persian corpus (`PersianSarcasm_V1_final`):** `2,693` instances spanning `15` heterogeneous Persian social/web sources with an approximate `81/19` imbalance (`2,176` class `0`, `517` class `1`), checked for null values, duplicate IDs, exact text duplicates, synthetic rows (`Synthetic_Persian_Sarcasm_1_500` excluded), and conflicting `group_id` labels (`3` groups flagged in audit).
+- **Leakage-safe group splitting:** `StratifiedGroupKFold` (`70/10/20`, `seed=42`) anchored on `group_id` (`2,664` unique groups) so reposts, threads, and near-duplicates do not leak across train, validation, and test splits.
+- **Classical vs. Transformer benchmarking:** Word/character TF-IDF baselines (`Logistic Regression`, `Linear SVM`, `Multinomial Naive Bayes`) and imbalance strategies (`baseline`, `class_weight`, `oversampling`, `undersampling`) compared against **ParsBERT** (`HooshvareLab/bert-fa-base-uncased`), **XLM-R**, and **RoBERTa-fa**.
+- **Controlled balanced ablation (`N=1,034`):** A `517/517` subset (`train=722`, `val=104`, `test=208`: `115` class `0`, `93` class `1` in the reference split) plus a `N=500` sensitivity check (`250/250`, test `n=100`) to separate class-imbalance effects from representation capacity.
+- **Diagnostic & submission artifacts:** Source-wise evaluations, cross-source transfer (`Twitter -> Instagram_EAS`), confusion-matrix error breakdowns, advisor report (`reports/final_report.md`), and manuscript draft (`paper/draft.md`).
 
-## Experimental Results
+---
 
-### 1. Primary Imbalanced Benchmark (`N=2,693`)
+## Dataset Overview
 
-| Model | Scenario | Macro-F1 | Class 1 F1 | Notes |
-| :--- | :--- | ---: | ---: | :--- |
-| `parsbert` | `baseline` | 0.6491 | 0.4211 | Test confusion matrix: `TN=393, FN=80, TP=40, FP=30` |
-| `parsbert` | `class_weight` | 0.6422 | 0.4531 | Modest Class 1 F1 gain over unweighted baseline |
-| `char_lr` (best classical) | `class_weight` | 0.6048 | — | Fast TF-IDF reference baseline |
+| Property | Details |
+| :--- | :--- |
+| **Language** | Persian (`fa`) |
+| **Sources** | `15` social/web sources (primarily `Twitter`, `Instagram_EAS`, and `Eitaa`) |
+| **Labels** | `1` (Sarcastic), `0` (Non-sarcastic / literal) |
+| **Full Audited Set** | `2,693` records (`2,176` class `0`, `517` class `1`; split `1,883 / 267 / 543`) |
+| **Balanced Benchmark** | `1,034` records (`517` class `0`, `517` class `1`; split `722 / 104 / 208`) |
+| **Sensitivity Subset** | `500` records (`250` class `0`, `250` class `1`; split `349 / 51 / 100`) |
+| **Text Length (`N=2,693`)** | Class `1`: mean `14.31` words (median `13.0`) · Class `0`: mean `12.31` words (median `10.0`) |
+| **Inter-Annotator Agreement** | Cohen's $\kappa = 0.876$ (95% CI: `0.84–0.91`, raw `97.0%` on `1,806` items: `1,200` Twitter $\kappa=0.826$, `606` Instagram $\kappa=0.973$) |
 
-### 2. Balanced Subset Ablation (`N=1,034`, Test `n=208`)
+### Expected Columns (`PersianSarcasm_V1_final.csv` / `PersianSarcasm_V1_clean.csv`)
 
-| Family | Model | Scenario | Accuracy | Precision (C1) | Recall (C1) | Macro-F1 | F1 (C0) | F1 (C1) |
-| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Transformer | `parsbert` | `baseline` | 0.6827 | 0.6286 | 0.7097 | **0.6820** | 0.6972 | **0.6667** |
-| Transformer | `parsbert` | `class_weight` | **0.6875** | **0.6667** | 0.6022 | 0.6804 | **0.7280** | 0.6328 |
-| Classical | `word_char_svm` | `baseline` | 0.6346 | 0.5810 | 0.6559 | 0.6338 | 0.6514 | 0.6162 |
-| Classical | `word_char_svm` | `class_weight` | 0.6346 | 0.5810 | 0.6559 | 0.6338 | 0.6514 | 0.6162 |
-| Classical | `char_lr` | `baseline` | 0.6298 | 0.5727 | 0.6774 | 0.6296 | 0.6385 | 0.6207 |
-| Classical | `char_lr` | `class_weight` | 0.6298 | 0.5851 | 0.5914 | 0.6260 | 0.6638 | 0.5882 |
-| Classical | `word_lr` | `class_weight` | 0.6298 | 0.5889 | 0.5699 | 0.6244 | 0.6695 | 0.5792 |
-| Classical | `word_lr` | `baseline` | 0.6010 | 0.5500 | 0.5914 | 0.5989 | 0.6278 | 0.5699 |
-| Classical | `mnb` | `baseline` | 0.5913 | 0.5312 | **0.7312** | 0.5897 | 0.5641 | 0.6154 |
+- `id`: Unique record identifier.
+- `text` / `text_original`: Audited text and pre-normalization source text.
+- `source`: Origin platform/source identifier.
+- `label`: Binary ground-truth label (`0` or `1`).
+- `group_id`: Group identifier used to enforce leakage-safe splits.
+- `needs_human_review`: Ambiguity flag present in the cleaned variant.
+
+---
 
 ## Repository Structure
 
@@ -55,3 +72,14 @@ PersianSarcasm/
 ├── figures/        # Comparison plots (e.g., balanced_1034_classical.png, balanced_1034_all_models.png)
 ├── reports/        # final_report.md
 └── paper/          # draft.md
+Methodology & Leakage PreventionAudit & Deduplication: Enforce 0 nulls, 0 duplicate IDs, 0 exact duplicate texts, exclusion of synthetic rows, and logging of conflicting group_id clusters before splitting.Group-Aware Partitioning: Partition strictly by group_id using StratifiedGroupKFold (70/10/20, seed=42) so overlapping threads never appear in both training and evaluation sets.Evaluation Discipline: Report Accuracy, Macro-F1, and per-class F1 (C0 / C1), keeping threshold-tuned runs (tuned_val) clearly separated from default 0.50 evaluations.Experimental Results1. Primary Imbalanced Benchmark (N=2,693)ModelScenarioMacro-F1Class 1 F1Notesparsbertbaseline0.64910.4211Test confusion matrix: TN=393, FN=80, TP=40, FP=30parsbertclass_weight0.64220.4531Modest Class 1 F1 gain over unweighted baselinechar_lr (best classical)class_weight0.6048—Fast TF-IDF reference baseline2. Balanced Subset Ablation (N=1,034, Test n=208)FamilyModelScenarioAccuracyPrecision (C1)Recall (C1)Macro-F1F1 (C0)F1 (C1)Transformerparsbertbaseline0.68270.62860.70970.68200.69720.6667Transformerparsbertclass_weight0.68750.66670.60220.68040.72800.6328Classicalword_char_svmbaseline0.63460.58100.65590.63380.65140.6162Classicalword_char_svmclass_weight0.63460.58100.65590.63380.65140.6162Classicalchar_lrbaseline0.62980.57270.67740.62960.63850.6207Classicalchar_lrclass_weight0.62980.58510.59140.62600.66380.5882Classicalword_lrclass_weight0.62980.58890.56990.62440.66950.5792Classicalword_lrbaseline0.60100.55000.59140.59890.62780.5699Classicalmnbbaseline0.59130.53120.73120.58970.56410.61543. Diagnostics & Auxiliary Ablation ContextCross-source transfer (Twitter -> Instagram_EAS): Reflects domain shift between short-form threads and visual/caption posts; verify exact split counts against results/.Auxiliary ablation notes: Earlier runs in this workspace also explored loss/threshold ablations (such as Focal Loss and Label Smoothing on roberta_fa and parsbert) and N=500 sensitivity checks; archive or reconcile .bak files before final submission.Reproducibility & Quick StartBashgit clone <YOUR_REPO_URL>
+cd PersianSarcasm
+pip install -r requirements.txt
+Review shared seeds, sequence lengths, and relative paths in configs/.Run preprocessing, StratifiedGroupKFold validation, and model scripts/notebooks in src/ and notebooks/.Cross-check all tables in reports/final_report.md and paper/draft.md against the CSV files in results/.Limitations, Ethics & Consistency NotesClass imbalance & prevalence: The N=1,034 split is ideal for controlled model comparison, not for estimating natural sarcasm prevalence in the wild.Agreement coverage: $\kappa = 0.876$ covers 1,806 Twitter/Instagram records rather than all 15 sources.Privacy & redistribution: Mask handles, URLs, and personal identifiers before public release; raw social posts remain subject to their respective platforms and research-use ethics.Single-seed & file hygiene: Confirm that results/ contains only canonical summary CSVs and no stale .bak backups prior to advisor submission.Citation & Contributorsتکه‌کد@misc{zareian_2026_persiansarcasm,
+  title        = {PersianSarcasm: A Leakage-Safe Multi-Source Benchmark for Persian Sarcasm Detection},
+  author       = {Zareian, Kosar},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  note         = {Annotations and documentation licensed under CC BY-SA 4.0}
+}
+Lead Author: Kosar Zareian (dataset audit, split protocol, modeling, error analysis, reporting)Annotation Support: Amirmohammad Zareian (agreement and audit support)
