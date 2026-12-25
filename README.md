@@ -197,9 +197,9 @@ pip install -r requirements.txt
 }
 ```
 
-- **Lead Author:** Kosar Zareian (dataset audit, split protocol, modeling, error
+- **Lead Author:** Kosar Zarean (dataset audit, split protocol, modeling, error
   analysis, reporting)
-- **Annotation Support:** Amirmohammad Zareian (agreement and audit support)
+- **Annotation Support:** Amirmohammad Zarean (agreement and audit support)
 
 ---
 
