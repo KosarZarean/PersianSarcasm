@@ -216,3 +216,4 @@ Transformer benchmarks, and the accompanying report and manuscript artifacts.
 For questions or feedback, please open an issue in this repository.
 
 ---
+> **Documentation Scope Note:** Detailed technical specifications—including preprocessing/tokenization rules, `group_id` construction, `StratifiedGroupKFold` fold/leakage checks, `N=1,034` sampling details, full `N=2,693`/`N=1,034`/`N=500` and cross-source tables, `Focal Loss`/`Label Smoothing` ablations, error-case taxonomy, `results/` CSV schemas, notebook execution order, and statistical confidence intervals—are documented in [`reports/final_report.md`](reports/final_report.md), [`paper/draft.md`](paper/draft.md), and [`results/`](results/) rather than duplicated in full inside this `README.md`.
