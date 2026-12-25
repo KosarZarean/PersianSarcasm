@@ -1,0 +1,13 @@
+﻿source,count,class0_count,class1_count,accuracy,macro_f1,f1_class0,f1_class1,low_support_warning
+Twitter,296,234,62,0.7973,0.6331,0.8785,0.3878,False
+Instagram_EAS,146,122,24,0.8014,0.5046,0.888,0.1212,False
+Eitaa,54,46,8,0.8889,0.7799,0.9348,0.625,False
+Instagram,13,7,6,0.8462,0.8375,0.875,0.8,True
+Blogfa_MoTiBaLa_425,10,2,8,0.4,0.4,0.4,0.4,True
+Bartarinha_Social_Jokes_491,8,3,5,0.75,0.7333,0.6667,0.8,True
+KamalOnline_Social_Jokes_279,8,5,3,0.625,0.5636,0.7273,0.4,True
+IranNaz_Twitter_Repost,3,1,2,0.3333,0.25,0.0,0.5,True
+Roozaneh,2,0,2,1.0,1.0,0.0,1.0,True
+Eitaa_Twitter_1txt,1,1,0,1.0,1.0,1.0,0.0,True
+Instagram_Twitter_1txt,1,1,0,1.0,1.0,1.0,0.0,True
+Instagram_Eitaa_1txt,1,1,0,1.0,1.0,1.0,0.0,True

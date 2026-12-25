@@ -1,0 +1,2 @@
+﻿train_source,test_source,train_n,test_n,accuracy,macro_f1,f1_class0,f1_class1
+Twitter,Instagram_EAS,1014,146,0.7466,0.514,0.8502,0.1778
