@@ -1,4 +1,3 @@
-
 MIT License
 
 Copyright (c) 2026 Kosar Zarean
@@ -20,3 +19,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Note on Dataset & Annotations:
+This MIT License applies to the repository code. Annotations, guidelines, and
+documentation are separately referenced as CC BY-SA 4.0 in README.md; source
+social-media texts remain subject to their respective platforms and research ethics.
