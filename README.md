@@ -48,30 +48,10 @@ PersianSarcasm/
 ├── LICENSE
 ├── .gitignore
 ├── requirements.txt
-├── configs/
-│   └── experiment_config.json
-├── notebooks/
-│   ├── 01_audit_and_cleaning.ipynb
-│   ├── 02_classical_models.ipynb
-│   ├── 03_transformers.ipynb
-│   ├── 04_error_and_source_analysis.ipynb
-│   └── 05_balanced_1034_ablation.ipynb
-├── src/
-│   ├── preprocess.py
-│   ├── split_groups.py
-│   └── evaluate.py
-├── results/
-│   ├── imbalance_results.csv
-│   ├── transformer_results.csv
-│   ├── source_wise_results.csv
-│   ├── cross_source_results.csv
-│   ├── error_analysis.csv
-│   ├── balanced_classical_results.csv
-│   └── balanced_transformer_results.csv
-├── figures/
-│   ├── balanced_1034_classical.png
-│   └── balanced_1034_all_models.png
-├── reports/
-│   └── final_report.md
-└── paper/
-    └── draft.md
+├── configs/        # Shared seed, sequence-length, and relative-path configs
+├── src/            # Preprocessing, group-aware splitting, and evaluation helpers
+├── notebooks/      # Cleaning, classical, Transformer, error analysis, and ablation notebooks
+├── results/        # Summary CSVs (imbalance, transformers, source-wise, errors, ablation)
+├── figures/        # Comparison plots (e.g., balanced_1034_classical.png, balanced_1034_all_models.png)
+├── reports/        # final_report.md
+└── paper/          # draft.md
